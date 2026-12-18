@@ -62,16 +62,31 @@
           <h1 class="hero__title" id="hero-title">Goutham Raju</h1>
           <p class="hero__lede">Software engineer building reliable AI systems, backend services and full-stack applications.</p>
           <p class="hero__detail">Currently at Citigroup, building a policy-grounded AI assistant with Python and FastAPI.</p><div class="hero__actions"><a class="btn btn--primary" href="#projects">Explore my work</a><a class="btn btn--secondary" href="#contact">Get in touch</a></div>
-          
+          <div class="hero__identity"><img src="./assets/images/profile.jpg" alt="Goutham Raju" width="600" height="600" loading="eager" /><div><strong>Goutham Raju</strong><span>Seattle, Washington</span></div></div>
         </div>
-        <aside class="hero__visual" aria-label="Profile summary">
-          <div class="profile-card">
-            
-            <div class="profile-card__photo-wrap"><img class="profile-card__photo" src="./assets/images/profile.jpg" alt="Goutham Raju" width="600" height="600" loading="eager" /></div>
-            <div class="profile-card__meta"><span>Seattle, Washington</span><span>AI/ML &amp; Backend Engineering</span></div>
+        <figure class="system-model" id="system-model" aria-labelledby="model-title">
+          <div class="model__header"><figcaption id="model-title">Inside an AI system</figcaption><span>Interactive architecture</span></div>
+          <div class="model__stage">
+            <canvas id="system-canvas" aria-hidden="true"></canvas>
+            <div class="model__fallback" aria-hidden="true"><span>Retrieval</span><span>Reasoning</span><span>Verification</span></div>
           </div>
-          
-        </aside>
+          <div class="model__controls" hidden>
+            <div class="model__rotation">
+              <button type="button" class="model__icon" id="rotate-left" aria-label="Rotate model left" title="Rotate left">↶</button>
+              <button type="button" class="model__icon" id="rotate-right" aria-label="Rotate model right" title="Rotate right">↷</button>
+              <button type="button" class="model__pause" id="model-pause">Pause motion</button>
+            </div>
+            <span class="model__hint">Drag to rotate</span>
+          </div>
+          <div class="model__inspect" aria-label="Inspect a stage">
+            <div class="model__tabs" role="group" aria-label="AI pipeline stages">
+              <button type="button" disabled data-stage="0" aria-pressed="true"><span class="model-dot model-dot--retrieval"></span>Retrieval</button>
+              <button type="button" disabled data-stage="1" aria-pressed="false"><span class="model-dot model-dot--model"></span>Reasoning</button>
+              <button type="button" disabled data-stage="2" aria-pressed="false"><span class="model-dot model-dot--verify"></span>Verification</button>
+            </div>
+            <p id="model-description" aria-live="polite">Relevant policy passages are retrieved from a vector index to ground the model's response.</p>
+          </div>
+        </figure>
       </div>
     </section>
 
@@ -109,7 +124,7 @@
     <section class="contact" id="contact" aria-labelledby="contact-title"><div class="container contact__inner"><div class="contact__copy"><h2 id="contact-title">Get in touch</h2></div><div class="contact__actions"><a class="btn btn--primary btn--large" href="mailto:goutham.s@mailjobhub.com">goutham.s@mailjobhub.com</a><div class="contact__links"><a href="https://www.linkedin.com/in/gouthamraju11/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/Gouthamraju11" target="_blank" rel="noopener noreferrer">GitHub</a><a href="./assets/Goutham_Raju_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="./assets/Goutham_Raju_Resume.pdf" download="Goutham_Raju_Resume.pdf">Download PDF</a></div></div></div></section>
   </main>
   <footer class="footer"><div class="container footer__inner"><p>© 2026 Goutham Raju</p><a href="#hero">Back to top</a></div></footer>
-  <script src="./js/main.js"></script>
+  <script src="./js/main.js"></script><script src="./js/system-model.js"></script>
 </body>
 </html>
 
