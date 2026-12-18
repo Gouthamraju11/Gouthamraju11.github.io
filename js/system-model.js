@@ -3,7 +3,8 @@
 (() => {
   const model = document.getElementById('system-model');
   const canvas = document.getElementById('system-canvas');
-  if (!model || !canvas) return;
+  if (!model || !canvas || getComputedStyle(canvas).position !== 'absolute') return;
+  const stage = model.querySelector('.model__stage');
   const context = canvas.getContext('2d');
   if (!context) return;
   const controls = model.querySelector('.model__controls');
@@ -178,8 +179,9 @@
     if (!frame && visible && !document.hidden) frame=requestAnimationFrame(animate);
   }
   function resize() {
-    const rect=canvas.getBoundingClientRect();
-    width=rect.width; height=rect.height;
+    const rect=stage.getBoundingClientRect();
+    width=Math.min(rect.width,1600); height=Math.min(rect.height,1000);
+    if(width<=0 || height<=0) return;
     const ratio=Math.min(devicePixelRatio || 1,2);
     canvas.width=Math.round(width*ratio);
     canvas.height=Math.round(height*ratio);
@@ -240,7 +242,7 @@
   readTheme();
   model.classList.add('is-ready');
   controls.hidden=false;
-  if('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+  if('ResizeObserver' in window) new ResizeObserver(resize).observe(stage);
   else window.addEventListener('resize',resize);
   setPlaying(playing);
   resize();
