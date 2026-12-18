@@ -36,4 +36,4 @@ document.addEventListener('keydown', event => {
 document.addEventListener('click', event => {
   if (!menu.contains(event.target) && !menuToggle.contains(event.target)) setMenu(false);
 });
-matchMedia('(min-width: 721px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
+matchMedia('(min-width: 851px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
