@@ -234,7 +234,7 @@
           <p>Have a role or a project in mind? Write a note here, then send it from your email app.</p>
           <div class="contact__links"><a href="https://www.linkedin.com/in/gouthamraju11/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/Gouthamraju11" target="_blank" rel="noopener noreferrer">GitHub</a><a href="./assets/Goutham_Raju_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="./assets/Goutham_Raju_Resume.pdf" download="Goutham_Raju_Resume.pdf">Download PDF</a></div>
         </div>
-        <form class="contact-form" id="contact-form" action="mailto:goutham.s@mailjobhub.com" method="post" enctype="text/plain">
+        <form class="contact-form" id="contact-form" data-endpoint="" action="mailto:goutham.s@mailjobhub.com" method="post" enctype="text/plain">
           <div class="contact-fields">
             <label>Name
               <input name="name" autocomplete="name" maxlength="100" required>
@@ -249,6 +249,7 @@
           <label>Message
             <textarea name="message" rows="6" maxlength="5000" required></textarea>
           </label>
+          <input name="website" type="text" hidden tabindex="-1" autocomplete="off">
           <button class="btn" type="submit">Open email draft</button>
           <p class="form-status" role="status" aria-atomic="true"></p>
         </form>
@@ -257,7 +258,6 @@
   </main>
   <footer class="footer"><div class="container footer__inner"><p>© 2026 Goutham Raju</p><a href="#hero">Back to top</a></div></footer>
   <script src="./js/main.js?v=deck2"></script><script src="./js/portfolio-interaction.js?v=deck2"></script><script src="./js/studio.js?v=deck2"></script><script src="./js/hero-scene.js?v=deck3"></script>
-  <script src="./js/contact.js?v=draft1"></script>
+  <script src="./js/contact.js?v=resend1"></script>
 </body>
 </html>
-
