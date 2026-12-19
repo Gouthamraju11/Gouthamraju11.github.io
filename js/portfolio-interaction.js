@@ -64,8 +64,9 @@
     const observer=new IntersectionObserver(entries=>{
       const current=entries.filter(entry=>entry.isIntersecting).sort((a,b)=>b.intersectionRatio-a.intersectionRatio)[0];
       if(!current) return;
+      const id=current.target.id==='education' ? 'research' : current.target.id;
       links.forEach(link=>{
-        const active=link.hash==='#'+current.target.id;
+        const active=link.hash==='#'+id;
         link.classList.toggle('is-active',active);
         if(active) link.setAttribute('aria-current','location');
         else link.removeAttribute('aria-current');

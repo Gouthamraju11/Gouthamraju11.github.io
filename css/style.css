@@ -63,7 +63,7 @@ button { font:inherit; letter-spacing:inherit; cursor:pointer; color:inherit; ba
 .location { font:500 .875rem/1.4 var(--mono); color:var(--muted); gap:9px; letter-spacing:-.03em; }
 .location svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.5; }
 .location time:not(:empty)::before { content:"/"; margin-right:9px; opacity:.6; }
-.bio h1 { font-size:clamp(4rem,9.1vw,8rem); letter-spacing:-.085em; margin:24px 0 28px -.052em; font-weight:650; line-height:.87; }
+.bio h1 { font-size:clamp(4rem,9.1vw,8rem); letter-spacing:-.068em; margin:24px 0 28px -.052em; font-weight:650; line-height:.87; }
 .bio h1 span { color:var(--accent); }
 .role { font-size:clamp(1.24rem,2vw,1.75rem); line-height:1.2; font-weight:550; letter-spacing:-.046em; color:var(--ink); }
 .about { margin-top:16px; max-width:42ch; font-size:clamp(1.05rem,1.35vw,1.23rem); line-height:1.56; }
@@ -223,7 +223,7 @@ html:not(.js) .experience-card { margin-bottom:36px; }
 @media (max-width:800px) {
   .intro { grid-template-columns:minmax(0,1fr); padding:40px 0 14px; }
   .bio { padding:0; }
-  .bio h1 { font-size:clamp(2.6rem,12vw,5.5rem); line-height:.99; margin:18px 0; }
+  .bio h1 { font-size:clamp(2.4rem,11.7vw,5.5rem); line-height:1.02; word-spacing:.04em; margin:18px 0; }
   .bio br { display:none; }
   .role { font-size:clamp(1.18rem,4.8vw,1.5rem); }
   .about { margin-top:12px; max-width:51ch; }
