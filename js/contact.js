@@ -1,77 +1,47 @@
 (() => {
   'use strict';
   const form = document.getElementById('contact-form');
-  const button = form.querySelector('button[type=submit]');
   const status = form.querySelector('.form-status');
-  const retry = document.getElementById('retry-contact');
-  const fields = [...form.querySelectorAll('[required]')];
-  const messages = {
-    name: 'Please enter your name.',
-    email: 'Please enter your email address.',
-    _subject: 'Please enter a subject.',
-    message: 'Please enter a message.'
-  };
-
-  function report(text, error = false) {
-    retry.hidden = true;
-    status.classList.toggle('error', error);
-    status.textContent = text;
-  }
   form.addEventListener('input', event => {
     event.target.setCustomValidity('');
-    report('');
+    status.replaceChildren();
   });
-  form.addEventListener('submit', async event => {
-    // A manual retry uses the standard HTML form, including the provider's
-    // verification page. Never resend automatically after an ambiguous response.
-    if (event.submitter === retry && !retry.hidden && !button.disabled) return;
+
+  form.addEventListener('submit', event => {
     event.preventDefault();
-    if (button.disabled) return;
-    for (const field of fields) {
-      field.value = field.value.trim();
-      field.setCustomValidity(field.value ? '' : messages[field.name]);
+    for (const field of form.querySelectorAll('[required]')) {
+      field.setCustomValidity(field.value.trim() ? '' : 'Please fill in this field.');
     }
     if (!form.reportValidity()) return;
 
     const data = new FormData(form);
-    if (data.get('_honey')) return;
-    data.set('_subject', '[Portfolio] ' + data.get('_subject'));
-    const endpoint = new URL(form.action);
-    endpoint.pathname = '/ajax' + endpoint.pathname;
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 60000);
-    button.disabled = true;
-    button.textContent = 'Sending…';
-    fields.forEach(field => { field.readOnly = true; });
-    report('');
-    try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: data,
-        signal: controller.signal,
-        credentials: 'omit'
-      });
-      const result = await response.json();
-      if (!response.ok || ![true, 'true'].includes(result.success)) {
-        if (/needs? activation|activate (this|your) form/i.test(result.message || '')) {
-          report('This form is awaiting inbox confirmation. Please contact me on LinkedIn for now.', true);
-        } else {
-          report('Couldn’t send your message. Please try again or contact me on LinkedIn.', true);
-          retry.hidden = false;
-        }
-        return;
+    const value = key => data.get(key).trim();
+    const subject = value('subject').replace(/[\r\n]+/g, ' ');
+    const message = value('message').replace(/\r?\n/g, '\r\n');
+    const body = message + '\r\n\r\n' + value('name') + '\r\n' + value('email');
+    const draft = form.action + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(body);
+
+    status.textContent = 'Review the draft and press Send in your email app.';
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'project-link';
+    copy.textContent = 'Copy draft';
+    copy.addEventListener('click', async () => {
+      const text = 'To: ' + form.action.slice(7) + '\nSubject: ' + subject + '\n\n' + body;
+      try {
+        await navigator.clipboard.writeText(text);
+        copy.textContent = 'Draft copied';
+      } catch {
+        const fallback = document.createElement('textarea');
+        fallback.readOnly = true;
+        fallback.setAttribute('aria-label', 'Copy email draft');
+        fallback.value = text;
+        copy.replaceWith(fallback);
+        fallback.select();
       }
-      form.reset();
-      report('Thanks for getting in touch. Your message was submitted.');
-    } catch {
-      report('Couldn’t confirm receipt. Your draft is still here. Retrying may send a duplicate.', true);
-      retry.hidden = false;
-    } finally {
-      clearTimeout(timeout);
-      button.disabled = false;
-      button.textContent = 'Send message';
-      fields.forEach(field => { field.readOnly = false; });
-    }
+    });
+    status.append(' No app opened? ', copy);
+    window.location.href = draft;
   });
 })();

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; script-src 'self'; connect-src 'self' https://formsubmit.co; form-action 'self' https://formsubmit.co;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; script-src 'self'; connect-src 'self'; form-action mailto:;" />
   <title>Goutham Raju | AI Full-Stack Software Engineer</title>
   <meta name="description" content="Goutham Raju builds production LLM workflows, backend APIs, and full-stack applications with Python, FastAPI, .NET, AWS, and Azure." />
   <meta name="keywords" content="software engineer, AI engineer, machine learning engineer, backend engineer, RAG, Python, FastAPI, C#, .NET, AWS, Azure" />
@@ -231,10 +231,10 @@
       <div class="container contact__inner">
         <div class="contact__copy">
           <h2 id="contact-title">Get in touch</h2>
-          <p>Have a role or a project in mind? Send me a note.</p>
+          <p>Have a role or a project in mind? Write a note here, then send it from your email app.</p>
           <div class="contact__links"><a href="https://www.linkedin.com/in/gouthamraju11/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/Gouthamraju11" target="_blank" rel="noopener noreferrer">GitHub</a><a href="./assets/Goutham_Raju_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="./assets/Goutham_Raju_Resume.pdf" download="Goutham_Raju_Resume.pdf">Download PDF</a></div>
         </div>
-        <form class="contact-form" id="contact-form" action="https://formsubmit.co/goutham.s@mailjobhub.com" method="post">
+        <form class="contact-form" id="contact-form" action="mailto:goutham.s@mailjobhub.com" method="post" enctype="text/plain">
           <div class="contact-fields">
             <label>Name
               <input name="name" autocomplete="name" maxlength="100" required>
@@ -244,22 +244,20 @@
             </label>
           </div>
           <label>Subject
-            <input name="_subject" maxlength="150" required>
+            <input name="subject" maxlength="150" required>
           </label>
           <label>Message
             <textarea name="message" rows="6" maxlength="5000" required></textarea>
           </label>
-          <input type="text" name="_honey" autocomplete="off" tabindex="-1" hidden>
-          <button class="btn" type="submit">Send message</button>
+          <button class="btn" type="submit">Open email draft</button>
           <p class="form-status" role="status" aria-atomic="true"></p>
-          <button id="retry-contact" type="submit" class="project-link" hidden>Retry in browser</button>
         </form>
       </div>
     </section>
   </main>
   <footer class="footer"><div class="container footer__inner"><p>© 2026 Goutham Raju</p><a href="#hero">Back to top</a></div></footer>
   <script src="./js/main.js?v=deck2"></script><script src="./js/portfolio-interaction.js?v=deck2"></script><script src="./js/studio.js?v=deck2"></script><script src="./js/hero-scene.js?v=deck3"></script>
-  <script src="./js/contact.js?v=contact3"></script>
+  <script src="./js/contact.js?v=draft1"></script>
 </body>
 </html>
 
