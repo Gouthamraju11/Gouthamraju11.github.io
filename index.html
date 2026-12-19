@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; script-src 'self'; connect-src 'self';" />
-  <title>Goutham Raju | Software Engineer, AI/ML</title>
+  <title>Goutham Raju | AI Software Engineer</title>
   <meta name="description" content="Goutham Raju builds production LLM workflows, backend APIs, and full-stack applications with Python, FastAPI, .NET, AWS, and Azure." />
   <meta name="keywords" content="software engineer, AI engineer, machine learning engineer, backend engineer, RAG, Python, FastAPI, C#, .NET, AWS, Azure" />
   <meta name="author" content="Goutham Raju Kosuru Srinivasa" />
@@ -13,11 +13,11 @@
   <link rel="canonical" href="https://gouthamraju11.github.io" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://gouthamraju11.github.io" />
-  <meta property="og:title" content="Goutham Raju | Software Engineer, AI/ML" />
+  <meta property="og:title" content="Goutham Raju | AI Software Engineer" />
   <meta property="og:description" content="Production LLM workflows, backend APIs, and full-stack applications." />
   <meta property="og:image" content="https://gouthamraju11.github.io/assets/images/profile.jpg" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Goutham Raju | Software Engineer, AI/ML" />
+  <meta name="twitter:title" content="Goutham Raju | AI Software Engineer" />
   <meta name="twitter:description" content="Production LLM workflows, backend APIs, and full-stack applications." />
   <meta name="twitter:image" content="https://gouthamraju11.github.io/assets/images/profile.jpg" />
   <link rel="icon" type="image/svg+xml" href="./assets/icons/favicon.svg" />
@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/style.css?v=cinematic-1" />
+  <link rel="stylesheet" href="./css/style.css?v=flows1" />
   <link rel="stylesheet" href="./css/animations.css" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Goutham Raju Kosuru Srinivasa","jobTitle":"Software Engineer - AI/ML","url":"https://gouthamraju11.github.io","email":"mailto:goutham.s@mailjobhub.com","sameAs":["https://www.linkedin.com/in/gouthamraju11/","https://github.com/Gouthamraju11"],"alumniOf":{"@type":"EducationalOrganization","name":"Arizona State University"},"knowsAbout":["Backend engineering","AI engineering","RAG","Model Context Protocol","LLM evaluation","C#","TypeScript","Python","AWS","Azure","PostgreSQL"]}
@@ -35,11 +35,11 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="nav-header" id="nav-header">
     <nav class="nav nav__container" aria-label="Main navigation">
-      <a class="nav__logo" href="#hero" aria-label="Goutham Raju, home"><span class="nav__mark" aria-hidden="true">GR</span><span>Goutham Raju</span></a>
+      <a class="nav__logo" href="#hero" aria-label="Goutham Raju, home"><img class="avatar" src="./assets/images/profile.jpg" alt="" width="40" height="40"><span>Goutham Raju</span></a>
       <ul class="nav__links" id="nav-links" role="list">
         <li><a class="nav__link" href="#projects">Work</a></li>
+        <li><a class="nav__link" href="#lab">Demo</a></li>
         <li><a class="nav__link" href="#experience">Experience</a></li>
-        <li><a class="nav__link" href="#lab">Lab</a></li>
         <li><a class="nav__link" href="#skills">Stack</a></li>
         <li><a class="nav__link" href="#contact">Contact</a></li>
         <li><a class="nav__link nav__link--resume" href="./assets/Goutham_Raju_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
@@ -56,36 +56,112 @@
 
   <main id="main">
     <section class="hero" id="hero" aria-labelledby="hero-title">
-      <div class="hero__stage" id="hero-stage">
-        <div class="hero__ambient" aria-hidden="true"></div>
-        <div class="hero__art" id="hero-art">
-          <canvas id="hero-canvas" aria-hidden="true"></canvas>
-          <div class="hero__fallback" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="hero__art-caption" aria-hidden="true"><span>Connected intelligence</span><span>Interactive 3D sculpture</span></div>
-        </div>
-        <div class="container hero__inner">
-          <div class="hero__content">
-            <div class="hero__identity"><img src="./assets/images/profile.jpg" alt="" width="600" height="600" fetchpriority="high" /><div><strong>Goutham Raju</strong><span>Seattle, Washington</span></div></div>
-            <h1 class="hero__title" id="hero-title">Goutham<br />Raju<span>.</span></h1>
-            <p class="hero__lede">Software engineer building AI systems, resilient backends and the products that bring them together.</p>
-            <p class="hero__detail">Software engineer at Citigroup, building policy-grounded AI with Python and FastAPI.</p>
-            <div class="hero__actions"><a class="btn btn--primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a><a class="btn btn--secondary" href="./assets/Goutham_Raju_Resume.pdf" target="_blank" rel="noopener">View résumé</a></div>
+      <div class="container intro">
+        <div class="bio">
+          <div class="eyebrow">AI Software Engineer</div>
+          <h1 id="hero-title">Goutham <br>Raju<span>.</span></h1>
+          <p>At Citigroup, I build AI systems that find the right policy, draft a response and flag uncertain cases for human review.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#lab">Try the pipeline <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--secondary" href="#projects">View projects</a>
           </div>
-          <div class="hero__interaction" id="hero-controls" hidden>
-            <button type="button" id="hero-rotate" class="hero__control" aria-label="Rotate sculpture">Rotate <span aria-hidden="true">↻</span></button>
-            <button type="button" id="hero-pause" class="hero__control">Pause motion</button>
-            <span class="hero__instruction">Drag to explore</span>
+          <div class="bio-meta">
+            <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Seattle, WA</span>
+            <a href="https://github.com/Gouthamraju11" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="https://www.linkedin.com/in/gouthamraju11/" target="_blank" rel="noopener">LinkedIn ↗</a>
           </div>
         </div>
+        <figure class="flow" aria-label="Multi-Agent Document Pipeline example">
+          <div class="machine">
+            <svg viewBox="0 0 600 506" aria-hidden="true" class="assembly" fill="none">
+              <defs>
+                <linearGradient id="face" x1="0" y1="1" x2=".85" y2=".15">
+                  <stop stop-color="currentColor" stop-opacity=".58"/><stop offset=".38" stop-color="currentColor" stop-opacity=".19"/>
+                  <stop offset=".69" stop-color="currentColor" stop-opacity=".08"/><stop offset="1" stop-color="currentColor" stop-opacity=".45"/>
+                </linearGradient>
+                <linearGradient id="edge">
+                  <stop stop-color="currentColor"/><stop offset=".025" stop-color="currentColor" stop-opacity=".25"/>
+                  <stop offset=".28" stop-color="currentColor" stop-opacity=".56"/><stop offset=".48" stop-color="currentColor" stop-opacity=".25"/>
+                  <stop offset=".5" stop-color="white"/><stop offset=".52" stop-color="currentColor" stop-opacity=".78"/>
+                  <stop offset=".77" stop-color="currentColor" stop-opacity=".18"/><stop offset=".98" stop-color="currentColor" stop-opacity=".67"/><stop offset="1" stop-color="white"/>
+                </linearGradient>
+                <pattern id="mesh" width="36" height="18" patternUnits="userSpaceOnUse"><path d="M0 9 18 0 36 9 18 18Z" stroke="currentColor" stroke-opacity=".26" stroke-width=".6"/><circle cx="18" r="1" fill="currentColor"/></pattern>
+                <filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6"/></filter>
+                <path id="pane" d="M-170 -5 -12 -84Q0 -90 12 -84L170 -5Q180 0 170 5L12 84Q0 90 -12 84L-170 5Q-180 0 -170 -5Z"/>
+                <g id="plate">
+                  <use href="#pane" y="16" fill="#061426" stroke="currentColor" opacity=".65"/>
+                  <use href="#pane" y="8" stroke="currentColor" stroke-width="9" filter="url(#blur)" opacity=".44"/>
+                  <path d="M-175 0v13q0 3 5 5l158 79q12 6 24 0l158-79q5-2 5-5V0L12 84Q0 90 -12 84Z" fill="url(#edge)" stroke="currentColor"/>
+                  <use href="#pane" fill="#081528" fill-opacity=".8"/>
+                  <use href="#pane" fill="url(#face)" stroke="currentColor" stroke-width="1.8"/>
+                  <use href="#pane" fill="url(#mesh)"/>
+                  <use href="#pane" transform="scale(.91)" stroke="currentColor" stroke-opacity=".6" stroke-width=".9"/>
+                  <path d="M-148 23l52 26m138 27 46-23M100 47l12-6" stroke="white" opacity=".85" stroke-width="2"/>
+                  <g fill="currentColor"><circle cx="-146" r="3"/><circle cx="146" r="3"/><circle cy="72" r="3"/><circle cy="-72" r="3"/></g>
+                </g>
+                <g id="cables" stroke="currentColor">
+                  <path d="M-146 0v140M146 0v140M0 72v140M-80 34v140M80 34v140" stroke-dasharray="3 5" opacity=".65"/>
+                  <path class="pulse" d="M-146 0v140M146 0v140M0 72v140M-80 34v140M80 34v140" stroke-linecap="round" stroke-width="3" stroke-dasharray="10 160" stroke-dashoffset="10"/>
+                </g>
+                <g id="bus" stroke="currentColor" stroke-width="1.3">
+                  <path d="M-50 0h-70m85 10h-51l-16 9h-18m85-29h-51l-16-9h-18m70 54v-8l-14-8v-9M-50-35v8l-14 8v9"/>
+                  <g fill="currentColor"><circle cx="-120" r="2"/><circle cx="-120" cy="19" r="2"/><circle cx="-120" cy="-19" r="2"/><circle cx="-50" cy="35" r="2"/><circle cx="-50" cy="-35" r="2"/></g>
+                </g>
+              </defs>
+              <g transform="translate(219 108)">
+                <g class="tier validate" data-level="2" transform="translate(0 280)">
+                  <use href="#plate"/>
+                  <g class="symbol">
+                    <ellipse rx="86" ry="44" stroke="currentColor" stroke-width="2" stroke-dasharray="4 5"/>
+                    <ellipse rx="69" ry="35" fill="#062f35" stroke="currentColor" stroke-width="2"/>
+                    <path d="M-31 -2 -7 12 32 -13" stroke="currentColor" stroke-width="13" filter="url(#blur)"/>
+                    <path d="M-31 -2 -7 12 32 -13" stroke="#dcfff8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+                  </g>
+                </g>
+                <g class="tier extract" data-level="1" transform="translate(0 140)">
+                  <use href="#cables"/><use href="#plate"/>
+                  <g class="symbol">
+                    <use href="#bus"/><use href="#bus" transform="scale(-1 1)"/>
+                    <use href="#pane" transform="scale(.445)" fill="#0d1836" stroke="currentColor" stroke-width="6"/>
+                    <use href="#pane" transform="translate(0 -7) scale(.445)" fill="#1b3271" stroke="currentColor" stroke-width="4"/>
+                    <path d="M-17 -21q-11 -2 -12 4t-13 9q11 1 12 7t13 6M17 -21q11 -2 12 4t13 9q-11 1-12 7T17 5" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+                    <circle cy="-8" r="4" fill="currentColor"/>
+                  </g>
+                </g>
+                <g class="tier classify" data-level="0">
+                  <use href="#cables"/><use href="#plate"/>
+                  <g class="symbol">
+                    <g transform="matrix(.94 .47 -.94 .47 0 -7)">
+                      <rect x="-50" y="-70" width="112" height="145" rx="7" fill="#0b4a55" stroke="currentColor" stroke-width="2"/>
+                      <path d="M-58-74H30L57-47V72H-58Z" fill="#d9faff"/>
+                      <path d="M30-74v27H57" fill="#75ccd7"/>
+                      <path d="M-41-50H7" stroke="#154358" stroke-width="11"/>
+                      <path d="M-41-24H39M-41-8H16M-41 8H39M-41 24H2M6 49H39" stroke="#307f91" stroke-width="6"/>
+                      <path class="laser" d="M-80-60H80" stroke="#087b94" stroke-width="6"/>
+                      <path class="laser" d="M-80-60H80" stroke="#66ffef" stroke-width="3"/>
+                    </g>
+                  </g>
+                </g>
+                <g stroke-width="1.5" class="wires">
+                  <path d="M175 0h17l16-16h17M175 140h17l16-16h17M175 280h17l16-16h17"/>
+                </g>
+              </g>
+            </svg>
+            <div class="steps" role="group" aria-label="Inspect a document processing stage">
+              <button class="classify" data-step="0" aria-pressed="false"><small>01 / Classify</small>Invoice</button>
+              <button class="extract" data-step="1" aria-pressed="false"><small>02 / Extract</small>$840.00</button>
+              <button class="validate" data-step="2" aria-pressed="false"><small>03 / Validate</small>Passed</button>
+            </div>
+          </div>
+          <figcaption><span id="explanation">Document pipeline · Invoice #1042</span><button id="replay" hidden><span aria-hidden="true">↻</span> Replay</button></figcaption>
+        </figure>
       </div>
-      <div class="container hero__bottom"><span>Software Engineering / AI &amp; ML / Full Stack</span><a href="#projects" class="scroll-link">Scroll to projects <span aria-hidden="true">↓</span></a></div>
     </section>
-
     <div class="impact"><div class="container"><ul class="hero__signals" role="list" aria-label="Professional highlights"><li><strong>~30%</strong><span>less manual triage at Citigroup</span></li><li><strong>~92%</strong><span>classification accuracy on historical inquiries</span></li><li><strong>32%</strong><span>lower response time on tuned APIs at Neudesic</span></li></ul></div></div>
 
     <section class="section work-section" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <header class="section-heading work-heading"><h2 id="projects-title">Selected<br />systems.</h2><p>Projects built around real engineering problems—document intelligence, reliable automation, and secure applications.</p></header>
+        <header class="section-heading work-heading"><h2 id="projects-title">Selected projects.</h2><p>Try a sample scenario in each project to see how it handles a decision.</p></header>
         <div class="work-filters" role="group" aria-label="Filter projects" hidden>
           <button type="button" data-filter="all" aria-pressed="true">All projects</button>
           <button type="button" data-filter="ai" aria-pressed="false">AI &amp; ML</button>
@@ -95,22 +171,47 @@
         <p class="visually-hidden" id="project-status" aria-live="polite"></p>
         <div class="project-grid">
           <article class="project-card project-card--hero" data-category="ai backend">
-            <div class="project-card__visual art-document" aria-hidden="true">
-              <div class="art-grid"></div><div class="art-board"><div class="art-module module-doc"><div></div><div></div><div></div></div><div class="art-module module-model"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="art-module module-check"><span>✓</span></div></div>
-              <div class="art-labels"><span>Classify</span><span>Extract</span><span>Validate</span></div>
+            <div class="scenario case-0" data-case="0">
+              <div class="preview">
+                <div class="preview-head"><span>Invoice #1042</span><small>Example</small></div>
+                <div class="preview-value">Total due<strong>$840.00</strong></div>
+                <div class="outcome" role="status">All required fields found</div>
+                <button hidden>Remove total <span aria-hidden="true">→</span></button>
+              </div>
             </div>
-            <div class="project-card__body"><span class="project-type">Document AI / AWS</span><h3>Multi-Agent Document Pipeline</h3><p>Three Amazon Bedrock agents classify documents, extract fields, and validate results. SQS retries and dead-letter queues isolate failures, while DynamoDB conditional writes prevent duplicate processing.</p><div class="tags"><span>Python</span><span>AWS Lambda</span><span>Amazon SQS</span><span>Amazon Bedrock</span><span>DynamoDB</span></div><a class="project-link" href="https://github.com/Gouthamraju11/MultiAgent-AI-DocPipeline" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a></div>
+            <div class="project-card__body"><span class="project-type">Document AI / AWS</span><h3>Multi-Agent Document Pipeline</h3><p>Three Amazon Bedrock agents classify documents, extract fields, and validate results. SQS retries and dead-letter queues isolate failures, while DynamoDB conditional writes prevent duplicate processing.</p><div class="tags"><span>Python</span><span>AWS Lambda</span><span>Amazon SQS</span><span>Amazon Bedrock</span><span>DynamoDB</span></div><div class="project-links"><a class="project-link" href="#lab">Edit a sample ↓</a><a class="project-link" href="https://github.com/Gouthamraju11/MultiAgent-AI-DocPipeline" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a></div></div>
           </article>
           <article class="project-card" data-category="ai fullstack">
-            <div class="project-card__visual art-policy" aria-hidden="true"><div class="art-grid"></div><div class="paper-stack"><i></i><i></i><div class="paper"><div class="paper-header"></div><span></span><span></span><span></span><b>Source cited</b></div></div><div class="orbit-dot"></div></div>
+            <div class="scenario case-1" data-case="1">
+              <div class="preview">
+                <div class="preview-head"><span>Sample travel policy</span><small>Example</small></div>
+                <div class="preview-value">Receipt deadline<strong>Within 30 days</strong></div>
+                <div class="outcome" role="status">“Submit receipts within 30 days.” § 4.2</div>
+                <button hidden>Ask about exceptions <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
             <div class="project-card__body"><span class="project-type">Retrieval &amp; evaluation</span><h3>PolicyNavigator AI</h3><p>A policy search app that indexes PDF, DOCX, and TXT files in Chroma, cites the passages behind each answer, and flags unsupported claims. I evaluated retrieval and responses with a synthetic Q&amp;A set.</p><div class="tags"><span>Python</span><span>OpenAI API</span><span>Chroma</span><span>Streamlit</span></div></div>
           </article>
           <article class="project-card" data-category="ai backend">
-            <div class="project-card__visual art-automation" aria-hidden="true"><div class="art-grid"></div><div class="automation-orbit"></div><div class="automation-chain"><span>Discover</span><i></i><span>Validate</span><i></i><span>Replay</span></div></div>
-            <div class="project-card__body"><span class="project-type">Browser automation</span><h3>Computer-Use Automation System</h3><p>Turns natural-language UI tasks into versioned capabilities, then replays them deterministically with policy enforcement, redacted evidence, recovery paths, and human handoff.</p><div class="tags"><span>TypeScript</span><span>OpenAI Responses API</span><span>Chrome</span><span>Policy controls</span></div><a class="project-link" href="https://github.com/Gouthamraju11/computer-use-automation-system" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a></div>
+            <div class="scenario case-2" data-case="2">
+              <div class="preview">
+                <div class="preview-head"><span>Browser replay</span><small>Example</small></div>
+                <div class="preview-value">Session<strong>Active</strong></div>
+                <div class="outcome" role="status">Continue with saved steps</div>
+                <button hidden>Expire session <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
+            <div class="project-card__body"><span class="project-type">Browser automation</span><h3>Computer-Use Automation System</h3><p>I use a model to discover the steps for a browser task once. Later runs replay the saved steps without a model call and pause for a person if the session expires.</p><div class="tags"><span>TypeScript</span><span>OpenAI Responses API</span><span>Chrome</span><span>Policy controls</span></div><a class="project-link" href="https://github.com/Gouthamraju11/computer-use-automation-system" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a></div>
           </article>
           <article class="project-card" data-category="backend fullstack">
-            <div class="project-card__visual art-security" aria-hidden="true"><div class="art-grid"></div><div class="access-stack"><div>JWT</div><div>RBAC</div><div>Audit</div></div><div class="security-ring"></div></div>
+            <div class="scenario case-3" data-case="3">
+              <div class="preview">
+                <div class="preview-head"><span>Task access</span><small>Example</small></div>
+                <div class="preview-value">Workspace<strong>Organization A</strong></div>
+                <div class="outcome" role="status">Same organization · Access allowed</div>
+                <button hidden>Switch organization <span aria-hidden="true">→</span></button>
+              </div>
+            </div>
             <div class="project-card__body"><span class="project-type">Application security</span><h3>Secure Task Management System</h3><p>A multi-tenant task platform with JWT authentication, three-role RBAC, organization-scoped access, audit logging, and a Kanban workflow.</p><div class="tags"><span>NestJS</span><span>Angular</span><span>PostgreSQL</span><span>Docker</span></div><a class="project-link" href="https://github.com/Gouthamraju11/Secure-Task-Management-System" target="_blank" rel="noopener noreferrer">View source <span aria-hidden="true">↗</span></a></div>
           </article>
         </div>
@@ -118,36 +219,46 @@
     </section>
 
     <section class="section lab-section" id="lab" aria-labelledby="lab-title">
-      <div class="container lab-grid"><div class="lab-copy"><h2 id="lab-title">Inside the<br />machine.</h2><p>Explore how a retrieval-grounded AI application turns policy documents into reliable responses.</p><p>Rotate the model and inspect its three stages. This is an illustrative architecture, not a live production system.</p><a class="project-link" href="#experience">See professional experience <span aria-hidden="true">↗</span></a></div>
-      <figure class="system-model" id="system-model" aria-labelledby="model-title">
-          <div class="model__header"><figcaption id="model-title">Inside an AI system</figcaption><span>Interactive architecture</span></div>
-          <div class="model__stage">
-            <canvas id="system-canvas" aria-hidden="true"></canvas>
-            <div class="model__fallback" aria-hidden="true"><span>Retrieval</span><span>Reasoning</span><span>Verification</span></div>
+      <div class="container">
+        <header class="section-heading">
+          <div class="eyebrow">Multi-Agent Document Pipeline</div>
+          <h2 id="lab-title">Test the pipeline.</h2>
+          <p>Change the sample text and watch the fields update. Try removing the total to trigger a review.</p>
+        </header>
+        <noscript>Enable JavaScript to edit the examples.</noscript>
+        <div class="bench" hidden>
+          <div class="samples" role="group" aria-label="Choose a sample">
+            <button data-sample="invoice" aria-pressed="true">Invoice</button>
+            <button data-sample="receipt" aria-pressed="false">Receipt</button>
+            <button data-sample="missing" aria-pressed="false">Missing total</button>
           </div>
-          <div class="model__controls" hidden>
-            <div class="model__rotation">
-              <button type="button" class="model__icon" id="rotate-left" aria-label="Rotate model left" title="Rotate left">↶</button>
-              <button type="button" class="model__icon" id="rotate-right" aria-label="Rotate model right" title="Rotate right">↷</button>
-              <button type="button" class="model__pause" id="model-pause">Pause motion</button>
+          <div class="panes">
+            <div class="input">
+              <div class="toolbar"><label for="document">Source text</label><button id="reset">Reset sample</button></div>
+              <textarea id="document" maxlength="2000" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="local-info" placeholder="Enter an invoice or receipt"></textarea>
             </div>
-            <span class="model__hint">Drag to rotate</span>
-          </div>
-          <div class="model__inspect" aria-label="Inspect a stage">
-            <div class="model__tabs" role="group" aria-label="AI pipeline stages">
-              <button type="button" disabled data-stage="0" aria-pressed="true"><span class="model-dot model-dot--retrieval"></span>Retrieval</button>
-              <button type="button" disabled data-stage="1" aria-pressed="false"><span class="model-dot model-dot--model"></span>Reasoning</button>
-              <button type="button" disabled data-stage="2" aria-pressed="false"><span class="model-dot model-dot--verify"></span>Verification</button>
+            <div class="results">
+              <div class="toolbar">Pipeline output<button id="raw" aria-pressed="false">Show JSON</button></div>
+              <div id="trace">
+                <div class="trace-line"><small>01 / Classify</small><strong id="type"></strong></div>
+                <div class="trace-line"><small>02 / Extract</small><dl id="fields"></dl></div>
+                <div class="trace-line"><small>03 / Validate</small><div><strong id="verdict"></strong><p id="reason"></p></div></div>
+              </div>
+              <pre id="json" hidden tabindex="0"></pre>
+              <p id="announce" class="visually-hidden" role="status"></p>
             </div>
-            <p id="model-description" aria-live="polite">Relevant policy passages are retrieved from a vector index to ground the model's response.</p>
           </div>
-        </figure>
+        </div>
+        <div class="disclosure">
+          <p id="local-info">This browser demo uses local rules to check required fields. Your edits stay on this device. The AWS project uses Amazon Bedrock agents.</p>
+          <a class="project-link" href="https://github.com/Gouthamraju11/MultiAgent-AI-DocPipeline" target="_blank" rel="noopener">View source ↗</a>
+        </div>
       </div>
     </section>
 
     <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="container section-shell">
-        <header class="section-heading experience-heading"><h2 id="experience-title">Where I’ve<br />built.</h2><div class="career-tabs" role="group" aria-label="Explore professional experience" hidden><button type="button" data-career="0" aria-pressed="true"><strong>Citigroup</strong><span>2026 — present</span></button><button type="button" data-career="1" aria-pressed="false"><strong>Neudesic</strong><span>2022 — 2023</span></button><button type="button" data-career="2" aria-pressed="false"><strong>Hexaware</strong><span>2020 — 2022</span></button></div></header>
+        <header class="section-heading experience-heading"><h2 id="experience-title">Experience.</h2><div class="career-tabs" role="group" aria-label="Explore professional experience" hidden><button type="button" data-career="0" aria-pressed="true"><strong>Citigroup</strong><span>2026 — present</span></button><button type="button" data-career="1" aria-pressed="false"><strong>Neudesic</strong><span>2022 — 2023</span></button><button type="button" data-career="2" aria-pressed="false"><strong>Hexaware</strong><span>2020 — 2022</span></button></div></header>
         <div class="experience-list">
           <article class="experience-card"><div class="experience-card__rail"><span>2026—NOW</span></div><div class="experience-card__main"><header><div><h3>Software Engineer — AI/ML</h3><p>Citigroup · USA</p></div><time datetime="2026-01">Jan 2026 - Present</time></header><p>Own the Python and FastAPI backend for an internal servicing assistant that uses Gemini and Pinecone to classify inquiries and draft policy-grounded replies.</p><ul role="list"><li>Reduced manual triage effort by <strong>about 30%</strong> against the pre-launch baseline.</li><li>Exposed policy search to Gemini through a Model Context Protocol (MCP) server and recorded the policy sections used in each draft.</li><li>Routed low-confidence cases to human review and logged decisions in PostgreSQL.</li><li>Held classification accuracy at <strong>about 92%</strong> on labeled historical inquiries, with a CI gate for prompt and retrieval changes.</li></ul><div class="tags"><span>Python</span><span>FastAPI</span><span>Gemini</span><span>RAG</span><span>MCP</span><span>Pinecone</span><span>PostgreSQL</span></div></div></article>
           <article class="experience-card"><div class="experience-card__rail"><span>2022—23</span></div><div class="experience-card__main"><header><div><h3>Software Engineer</h3><p>Neudesic, an IBM company · Bangalore</p></div><time>Feb 2022 – Dec 2023</time></header><p>Built REST APIs and Angular features for three connected customer, employee, and admin applications, and owned their shared data-access layer.</p><ul role="list"><li>Supported <strong>2,000+ daily users</strong> across the three applications.</li><li>Cut average response time by <strong>32%</strong> on affected APIs by replacing N+1 queries with batched joins and composite indexes.</li><li>Reduced production runtime errors by <strong>40%</strong> after tightening shared TypeScript API contracts.</li></ul><div class="tags"><span>C#</span><span>.NET Core</span><span>Angular</span><span>TypeScript</span><span>SQL Server</span><span>Azure</span></div></div></article>
@@ -156,7 +267,7 @@
       </div>
     </section>
 
-    <section class="section" id="skills" aria-labelledby="skills-title"><div class="container section-shell"><header class="section-heading"><h2 id="skills-title">My engineering<br />toolkit.</h2></header><div class="stack-grid">
+    <section class="section" id="skills" aria-labelledby="skills-title"><div class="container section-shell"><header class="section-heading"><h2 id="skills-title">Tech stack.</h2></header><div class="stack-grid">
       <article class="stack-card"><h3>AI systems</h3><p>RAG · MCP · tool calling · LLM evaluation · Gemini · OpenAI API · Amazon Bedrock · LangChain</p></article><article class="stack-card"><h3>Backend</h3><p>Python · FastAPI · C# · ASP.NET Core · Node.js · Express · Java · REST APIs</p></article><article class="stack-card"><h3>Data</h3><p>PostgreSQL · SQL Server · DynamoDB · MongoDB · Pinecone · Chroma · query tuning</p></article><article class="stack-card"><h3>Frontend</h3><p>TypeScript · JavaScript · React · Redux · Angular · Tailwind CSS · Streamlit</p></article><article class="stack-card"><h3>Cloud</h3><p>AWS Lambda · SQS · S3 · API Gateway · CloudWatch · AWS SAM · Azure App Service</p></article><article class="stack-card"><h3>Delivery</h3><p>Docker · Azure DevOps · Jenkins · CI/CD · Application Insights · structured logging and tracing</p></article>
     </div></div></section>
 
@@ -165,7 +276,7 @@
     <section class="contact" id="contact" aria-labelledby="contact-title"><div class="container contact__inner"><div class="contact__copy"><h2 id="contact-title">Let’s build<br />something.</h2></div><div class="contact__actions"><a class="btn btn--primary btn--large" href="mailto:goutham.s@mailjobhub.com">goutham.s@mailjobhub.com</a><div class="contact__links"><a href="https://www.linkedin.com/in/gouthamraju11/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/Gouthamraju11" target="_blank" rel="noopener noreferrer">GitHub</a><a href="./assets/Goutham_Raju_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="./assets/Goutham_Raju_Resume.pdf" download="Goutham_Raju_Resume.pdf">Download PDF</a></div></div></div></section>
   </main>
   <footer class="footer"><div class="container footer__inner"><p>© 2026 Goutham Raju</p><a href="#hero">Back to top</a></div></footer>
-  <script src="./js/main.js?v=cinematic-1"></script><script src="./js/system-model.js?v=3d-2"></script><script src="./js/portfolio-interaction.js?v=cinematic-1"></script><script src="./js/hero-scene.js?v=cinematic-1"></script>
+  <script src="./js/main.js?v=cinematic-1"></script><script src="./js/portfolio-interaction.js?v=cinematic-1"></script><script src="./js/hero-scene.js?v=flows1"></script>
 </body>
 </html>
 
