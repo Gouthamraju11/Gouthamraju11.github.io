@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700;750&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/style.css?v=deck2" />
+  <link rel="stylesheet" href="./css/style.css?v=deck3" />
   <link rel="stylesheet" href="./css/keyboard.css?v=deck2" />
   <link rel="stylesheet" href="./css/animations.css" />
   <script type="application/ld+json">
@@ -39,7 +39,6 @@
       <a class="nav__logo" href="#hero" aria-label="Goutham Raju, home"><img class="avatar" src="./assets/images/profile.jpg" alt="" width="40" height="40"><span>Goutham Raju</span></a>
       <ul class="nav__links" id="nav-links" role="list">
         <li><a class="nav__link" href="#projects">Work</a></li>
-        <li><a class="nav__link" href="#lab">Demo</a></li>
         <li><a class="nav__link" href="#experience">Experience</a></li>
         <li><a class="nav__link" href="#skills">Stack</a></li>
         <li><a class="nav__link" href="#research">Research</a></li>
@@ -162,7 +161,7 @@
                 <button hidden>Remove total</button>
               </div>
             </div>
-            <div class="project-card__body"><span class="project-type">Document processing</span><h3>Multi-Agent Document Pipeline</h3><p>I built a workspace for processing up to 25 files at a time. Reviewers can inspect extracted fields and retry a failed document without rerunning the batch.</p><div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>Docker</span></div><div class="project-links"><a class="project-link" href="#lab">Try the demo</a><a class="project-link" href="https://github.com/Gouthamraju11/MultiAgent-AI-DocPipeline" target="_blank" rel="noopener noreferrer">View source</a></div></div>
+            <div class="project-card__body"><span class="project-type">Document processing</span><h3>Multi-Agent Document Pipeline</h3><p>I built a workspace for processing up to 25 files at a time. Reviewers can inspect extracted fields and retry a failed document without rerunning the batch.</p><div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>Docker</span></div><a class="project-link" href="https://github.com/Gouthamraju11/MultiAgent-AI-DocPipeline" target="_blank" rel="noopener noreferrer">View source</a></div>
           </article>
           <article class="project-card" data-category="ai fullstack">
             <div class="scenario case-1" data-case="1">
@@ -204,43 +203,6 @@
       </div>
     </section>
 
-    <section class="section lab-section" id="lab" aria-labelledby="lab-title">
-      <div class="container">
-        <header class="section-heading">
-          <h2 id="lab-title">Try the document pipeline</h2>
-          <p>Change the sample text and watch the fields update. Try removing the total to trigger a review.</p>
-        </header>
-        <noscript>Enable JavaScript to edit the examples.</noscript>
-        <div class="bench" hidden>
-          <div class="samples" role="group" aria-label="Choose a sample">
-            <button data-sample="invoice" aria-pressed="true">Invoice</button>
-            <button data-sample="receipt" aria-pressed="false">Receipt</button>
-            <button data-sample="missing" aria-pressed="false">Missing total</button>
-          </div>
-          <div class="panes">
-            <div class="input">
-              <div class="toolbar"><label for="document">Source text</label><button id="reset">Reset sample</button></div>
-              <textarea id="document" maxlength="2000" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="local-info" placeholder="Enter an invoice or receipt"></textarea>
-            </div>
-            <div class="results">
-              <div class="toolbar">Pipeline output<button id="raw" aria-pressed="false">Show JSON</button></div>
-              <div id="trace">
-                <div class="trace-line"><small>01 / Classify</small><strong id="type"></strong></div>
-                <div class="trace-line"><small>02 / Extract</small><dl id="fields"></dl></div>
-                <div class="trace-line"><small>03 / Validate</small><div><strong id="verdict"></strong><p id="reason"></p></div></div>
-              </div>
-              <pre id="json" hidden tabindex="0"></pre>
-              <p id="announce" class="visually-hidden" role="status"></p>
-            </div>
-          </div>
-        </div>
-        <div class="disclosure">
-          <p id="local-info">This demo checks fields in your browser. Your edits stay on this device. The full project also supports an optional Amazon Bedrock workflow.</p>
-          <a class="project-link" href="https://github.com/Gouthamraju11/MultiAgent-AI-DocPipeline" target="_blank" rel="noopener">View source</a>
-        </div>
-      </div>
-    </section>
-
     <section class="section" id="experience" aria-labelledby="experience-title">
       <div class="container section-shell">
         <header class="section-heading experience-heading"><h2 id="experience-title">Experience</h2><div class="career-tabs" role="group" aria-label="Explore professional experience" hidden><button type="button" data-career="0" aria-pressed="true"><strong>Citigroup</strong><span>2026 — present</span></button><button type="button" data-career="1" aria-pressed="false"><strong>Neudesic</strong><span>2022 — 2023</span></button><button type="button" data-career="2" aria-pressed="false"><strong>Hexaware</strong><span>2020 — 2022</span></button></div></header>
@@ -268,7 +230,7 @@
     <section class="contact" id="contact" aria-labelledby="contact-title"><div class="container contact__inner"><div class="contact__copy"><h2 id="contact-title">Get in touch</h2></div><div class="contact__actions"><a class="btn btn--primary btn--large" href="mailto:goutham.s@mailjobhub.com">goutham.s@mailjobhub.com</a><div class="contact__links"><a href="https://www.linkedin.com/in/gouthamraju11/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/Gouthamraju11" target="_blank" rel="noopener noreferrer">GitHub</a><a href="./assets/Goutham_Raju_Resume.pdf" target="_blank" rel="noopener">Resume</a><a href="./assets/Goutham_Raju_Resume.pdf" download="Goutham_Raju_Resume.pdf">Download PDF</a></div></div></div></section>
   </main>
   <footer class="footer"><div class="container footer__inner"><p>© 2026 Goutham Raju</p><a href="#hero">Back to top</a></div></footer>
-  <script src="./js/main.js?v=deck2"></script><script src="./js/portfolio-interaction.js?v=deck2"></script><script src="./js/studio.js?v=deck2"></script><script src="./js/hero-scene.js?v=deck2"></script>
+  <script src="./js/main.js?v=deck2"></script><script src="./js/portfolio-interaction.js?v=deck2"></script><script src="./js/studio.js?v=deck2"></script><script src="./js/hero-scene.js?v=deck3"></script>
 </body>
 </html>
 
