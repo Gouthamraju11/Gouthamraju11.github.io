@@ -38,7 +38,7 @@
         }
         if (!response.ok || (await response.json()).success !== true) throw Error();
         form.reset();
-        status.textContent = 'Thanks! Your message was accepted for delivery.';
+        status.textContent = 'Thanks for reaching out! I’ve received your message and will get back to you soon.';
       } catch {
         status.textContent = 'Unable to confirm delivery. Your draft is still here. Please try again later.';
       } finally {
