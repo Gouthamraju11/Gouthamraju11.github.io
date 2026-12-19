@@ -1,102 +1,97 @@
-/* The illustration runs on one timeline so the tools meet the components
-   as they land. The unanimated SVG shows the complete application. */
+/* A tactile index of the tools on this page. The workflow is an illustration. */
 (() => {
-  const scene = document.querySelector('.studio');
-  if (!scene || !scene.animate) return;
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const caption = scene.querySelector('#stage');
-  const summary = caption.textContent;
-  const toggle = scene.querySelector('#motion');
-  const controls = scene.querySelector('.playback');
-  const duration = 12000;
-  const tracks = [];
-  const stages = [
-    [0, 'Data agent builds the database'],
-    [2500, 'API agent connects the server'],
-    [5000, 'UI agent assembles the dashboard'],
-    [8100, 'Data flows into the dashboard']
-  ];
-  let visible = true;
-  let paused = motion.matches;
+  const instrument = document.querySelector('.instrument');
+  const board = instrument.querySelector('.board');
+  const lcd = instrument.querySelector('.lcd');
+  const note = instrument.querySelector('#key-note');
+  const reset = instrument.querySelector('#clear-key');
+  const dial = instrument.querySelector('.dial');
+  const run = instrument.querySelector('.run');
+  const keys = [...instrument.querySelectorAll('.key:not(.run)')];
+  const welcome = { text: lcd.textContent, note: note.textContent };
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let current = -1;
+  let readout = welcome.text;
   let timer;
+  let angle = 0;
 
-  function animate(selector, frames, period = duration, delay = 0) {
-    for (const el of scene.querySelectorAll(selector)) {
-      const track = el.animate(frames, {duration:period, delay, iterations:Infinity, fill:'both'});
-      track.pause();
-      tracks.push(track);
-    }
-  }
-  ['disk', 'api', 'ui'].forEach((part, i) => {
-    const start = i * 2500;
-    animate('.' + part + ' .hover', [
-      {transform:'translateY(-6px)', easing:'ease-in-out'},
-      {transform:'translateY(6px)', easing:'ease-in-out'},
-      {transform:'translateY(-6px)'}
-    ], 4000, -i * 1100);
-    animate('.' + part + ' .beam', [
-      {opacity:0}, {opacity:1, offset:.035}, {opacity:1, offset:.145},
-      {opacity:0, offset:.19}, {opacity:0}
-    ], duration, start);
-    const lifted = {transform:'translateY(-22px)', opacity:.35};
-    const seated = {transform:'translateY(0)', opacity:1};
-    animate('.install.' + part, [
-      {...lifted, easing:'ease-in-out'}, {...seated, offset:.14},
-      {...seated, offset:.94, easing:'ease-in-out'}, lifted
-    ], duration, start);
-  });
-  animate('.packet', [{strokeDashoffset:'0'}, {strokeDashoffset:'-237'}], 2000);
-  animate('.lights, .glints', [{opacity:1}, {opacity:.28}, {opacity:1}], 2000);
-  animate('.load', [{strokeDasharray:'12 55'}, {strokeDasharray:'45 55'}, {strokeDasharray:'12 55'}], 3000);
-  animate('.chart', [
-    {strokeDashoffset:1}, {strokeDashoffset:0, offset:.17},
-    {strokeDashoffset:0, offset:.95}, {strokeDashoffset:1}
-  ], duration, 6060);
-  animate('.fill-chart, .point', [
-    {opacity:0}, {opacity:1, offset:.05}, {opacity:1, offset:.79},
-    {opacity:0, offset:.83}, {opacity:0}
-  ], duration, 8010);
+  const example = [
+    ['React', 'A customer asks when to submit a receipt.'],
+    ['FastAPI', 'The API sends the question to the policy assistant.'],
+    ['MCP', 'The assistant calls the policy search tool.'],
+    ['RAG', 'Search returns the 30-day deadline from section 4.2.'],
+    ['AI', 'The assistant drafts a reply with a citation to section 4.2.']
+  ];
 
-  function showStage() {
-    const time = tracks[0].currentTime % duration;
-    const next = stages.findIndex(([start]) => start > time);
-    const index = next === -1 ? stages.length - 1 : next - 1;
-    caption.textContent = stages[index][1];
-    timer = setTimeout(showStage, (stages[next]?.[0] ?? duration) - time + 24);
+  function show(index, text, detail) {
+    current = index;
+    keys.forEach((key, i) => key.classList.toggle('selected', index === i));
+    readout = text;
+    lcd.textContent = text;
+    note.textContent = detail;
+    reset.hidden = index < 0;
   }
-  function sync() {
+  function stop() {
     clearTimeout(timer);
-    const running = visible && !paused && !document.hidden;
-    for (const track of tracks) {
-      if (running) track.play();
-      else track.pause();
+    board.classList.remove('running');
+    run.setAttribute('aria-label', 'Run sample workflow');
+    run.querySelector('b').textContent = 'Run';
+  }
+  function clear() {
+    stop();
+    show(-1, welcome.text, welcome.note);
+  }
+  function select(index) {
+    stop();
+    const {tool, note} = keys[index].dataset;
+    show(index, tool, note);
+  }
+  function step(i) {
+    if (i === example.length) {
+      stop();
+      show(current, 'Reply ready', '“Submit your receipt within 30 days.” Travel policy, section 4.2.');
+      return;
     }
-    toggle.setAttribute('aria-label', paused ? 'Play animation' : 'Pause animation');
-    if (running) showStage();
+    const [tool, sentence] = example[i];
+    show(keys.findIndex(key => key.dataset.tool === tool), tool, sentence);
+    timer = setTimeout(() => step(i + 1), 2400);
   }
-  function init() {
-    paused = motion.matches;
-    tracks.forEach(track => { track.currentTime = paused ? 9700 : duration; });
-    caption.textContent = summary;
-    controls.hidden = false;
-    sync();
-  }
-  toggle.addEventListener('click', () => {
-    paused = !paused;
-    sync();
+  keys.forEach((key, i) => {
+    key.addEventListener('click', () => select(i));
+    key.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse' && !board.classList.contains('running')) lcd.textContent = key.dataset.tool;
+    });
+    key.addEventListener('pointerleave', () => {
+      if (!board.classList.contains('running')) lcd.textContent = readout;
+    });
   });
-  scene.querySelector('#replay').addEventListener('click', () => {
-    paused = false;
-    tracks.forEach(track => { track.currentTime = duration; });
-    sync();
+  dial.addEventListener('click', () => {
+    angle += 28;
+    dial.firstElementChild.style.transform = 'rotate(' + angle + 'deg)';
+    select((current + 1) % keys.length);
   });
-  motion.addEventListener('change', init);
-  document.addEventListener('visibilitychange', sync);
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      sync();
-    }).observe(scene);
+  run.addEventListener('click', () => {
+    if (board.classList.contains('running')) return clear();
+    board.classList.add('running');
+    run.setAttribute('aria-label', 'Stop sample workflow');
+    run.querySelector('b').textContent = 'Stop';
+    step(0);
+  });
+  reset.addEventListener('click', () => {
+    clear();
+    run.focus({preventScroll:true});
+  });
+  const desk = instrument.querySelector('.desk');
+  function center() {
+    board.style.removeProperty('transform');
   }
-  init();
+  desk.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || reduced.matches) return;
+    const bounds = desk.getBoundingClientRect();
+    const x = (e.clientX - bounds.left) / bounds.width - .5;
+    const y = (e.clientY - bounds.top) / bounds.height - .5;
+    board.style.transform = 'rotateX(' + (31 - y * 11) + 'deg) rotateY(' + (x * 10) + 'deg) rotateZ(-13deg)';
+  });
+  desk.addEventListener('pointerleave', center);
+  reduced.addEventListener('change', center);
 })();

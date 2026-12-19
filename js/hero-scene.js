@@ -94,9 +94,9 @@ SOFTWARE.
   // These are illustrative scenarios. No request goes to an employer or external service.
   const alternatives = [
     ['Missing', 'Human review · Missing total due', 'Restore total'],
-    ['Exceptions', 'No supporting passage · Answer withheld', 'Show deadline'],
-    ['Expired', 'Replay paused · Sign-in required', 'Restore session'],
-    ['Organization B', 'Outside organization A · Access denied', 'Return to organization A']
+    ['Exceptions', 'No evidence for an exception', 'Show deadline'],
+    ['Expired', 'Paused for sign-in', 'Restore session'],
+    ['Organization B', 'Access denied', 'Return to organization A']
   ];
   all('.scenario').forEach(panel => {
     const button = panel.querySelector('button');

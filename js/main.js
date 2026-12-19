@@ -14,8 +14,7 @@ function applyTheme(theme) {
 
 let saved = null;
 try { saved = localStorage.getItem(themeKey); } catch {}
-applyTheme(saved === 'light' || saved === 'dark' ? saved :
-  (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+applyTheme(saved === 'dark' ? 'dark' : 'light');
 themeToggle.addEventListener('click', () => {
   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
   applyTheme(next);
@@ -36,4 +35,17 @@ document.addEventListener('keydown', event => {
 document.addEventListener('click', event => {
   if (!menu.contains(event.target) && !menuToggle.contains(event.target)) setMenu(false);
 });
-matchMedia('(min-width: 851px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
+matchMedia('(min-width: 901px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
+
+
+const seattleClock = new Intl.DateTimeFormat('en-US', {
+  timeZone:'America/Los_Angeles', hour:'numeric', minute:'2-digit', hour12:true
+});
+function refreshClock() {
+  const now = new Date();
+  const clock = document.getElementById('local-time');
+  clock.dateTime = now.toISOString();
+  clock.textContent = seattleClock.format(now);
+  setTimeout(refreshClock, 60000 - now.getTime() % 60000);
+}
+refreshClock();
