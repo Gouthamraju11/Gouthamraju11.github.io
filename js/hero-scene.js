@@ -84,59 +84,6 @@ SOFTWARE.
   const find = selector => document.querySelector(selector);
   const all = selector => [...document.querySelectorAll(selector)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const flow = find('.flow');
-  const steps = all('[data-step]');
-  const layers = all('[data-level]');
-  const replay = find('#replay');
-  const caption = find('#explanation');
-  const overview = caption.textContent;
-  const descriptions = [
-    'The invoice number helps identify the document.',
-    'The extractor reads $840.00 from Total due.',
-    'Vendor, invoice number and total are present.'
-  ];
-  let timer;
-  function inspect(index) {
-    clearTimeout(timer);
-    flow.classList.toggle('inspect', index >= 0);
-    layers.forEach(layer => layer.classList.toggle('active', Number(layer.dataset.level) === index));
-    steps.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-    caption.textContent = descriptions[index] || overview;
-  }
-  function play(index = 0) {
-    inspect(index);
-    if (index < 0 || reduced.matches) return;
-    timer = setTimeout(() => play(index === 2 ? -1 : index + 1), 1480);
-  }
-  function select(index) {
-    observer?.disconnect();
-    inspect(steps[index].getAttribute('aria-pressed') === 'true' ? -1 : index);
-    find('#announce').textContent = caption.textContent;
-  }
-  let observer;
-  steps.forEach((button, i) => button.addEventListener('click', () => select(i)));
-  layers.forEach(layer => layer.addEventListener('click', () => select(Number(layer.dataset.level))));
-  replay.addEventListener('click', () => {
-    observer?.disconnect();
-    if (reduced.matches) inspect(-1);
-    else play();
-  });
-  function setMotion() {
-    inspect(-1);
-    replay.lastChild.textContent = reduced.matches ? ' Overview' : ' Replay';
-    replay.hidden = false;
-  }
-  setMotion();
-  reduced.addEventListener('change', setMotion);
-  if (!reduced.matches && 'IntersectionObserver' in window) {
-    observer = new IntersectionObserver(entries => {
-      if (!entries.some(entry => entry.isIntersecting)) return;
-      observer.disconnect();
-      if (!reduced.matches) play();
-    }, {threshold:.4});
-    observer.observe(flow);
-  }
-
   function highlight(element, delay = 0) {
     if (reduced.matches || !element.animate) return;
     element.getAnimations().forEach(animation => animation.cancel());
@@ -162,7 +109,7 @@ SOFTWARE.
       const [next, result, action] = changed ? alternatives[panel.dataset.case] : initial;
       value.textContent = next;
       outcome.textContent = result;
-      button.firstChild.textContent = action + ' ';
+      button.textContent = action;
       highlight(value);
       highlight(outcome, 140);
     });

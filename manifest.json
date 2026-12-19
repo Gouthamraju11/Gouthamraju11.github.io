@@ -4,8 +4,8 @@
   "description": "Full-Stack Software Engineer Portfolio",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#111313",
-  "theme_color": "#111313",
+  "background_color": "#080d19",
+  "theme_color": "#080d19",
   "icons": [
     {
       "src": "./assets/icons/favicon.svg",
