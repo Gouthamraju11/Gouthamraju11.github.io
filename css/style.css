@@ -166,10 +166,7 @@ html:not(.js) .experience-card { margin-bottom:36px; }
 .contact-form textarea { resize:vertical; min-height:130px; }
 .contact-form :is(input,textarea):focus { border-color:var(--ink); outline:1px solid var(--ink); outline-offset:0; }
 .contact-form :is(input,textarea):user-invalid { border-color:var(--link); }
-.form-submit { display:flex; gap:18px; align-items:center; }
-.form-submit .btn { flex:none; }
-.form-submit .btn:disabled { cursor:progress; opacity:.72; }
-.form-submit p { font-size:.875rem; line-height:1.45; max-width:38ch; }
+.contact-form .btn:disabled { cursor:progress; opacity:.72; }
 .form-status { font-weight:550; color:var(--ink); }
 .form-status:empty { position:absolute; }
 .form-status.error { color:var(--link); }
@@ -226,7 +223,6 @@ html:not(.js) .experience-card { margin-bottom:36px; }
 }
 @media (max-width:520px) {
   .contact-fields { grid-template-columns:minmax(0,1fr); }
-  .form-submit { align-items:flex-start; flex-direction:column; gap:12px; }
   .container,.nav { width:calc(100% - 36px); }
   .nav__logo { font-size:1rem; gap:8px; }
   .nav__controls { gap:0; }

@@ -57,7 +57,7 @@
         if (/needs? activation|activate (this|your) form/i.test(result.message || '')) {
           report('This form is awaiting inbox confirmation. Please contact me on LinkedIn for now.', true);
         } else {
-          report('FormSubmit could not accept this message. You can retry on its website or reach me on LinkedIn.', true);
+          report('Couldn’t send your message. Please try again or contact me on LinkedIn.', true);
           retry.hidden = false;
         }
         return;
