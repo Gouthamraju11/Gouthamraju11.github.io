@@ -3,6 +3,7 @@
   const form = document.getElementById('contact-form');
   const button = form.querySelector('button[type=submit]');
   const status = form.querySelector('.form-status');
+  const retry = document.getElementById('retry-contact');
   const fields = [...form.querySelectorAll('[required]')];
   const messages = {
     name: 'Please enter your name.',
@@ -12,6 +13,7 @@
   };
 
   function report(text, error = false) {
+    retry.hidden = true;
     status.classList.toggle('error', error);
     status.textContent = text;
   }
@@ -20,6 +22,9 @@
     report('');
   });
   form.addEventListener('submit', async event => {
+    // A manual retry uses the standard HTML form, including the provider's
+    // verification page. Never resend automatically after an ambiguous response.
+    if (event.submitter === retry && !retry.hidden && !button.disabled) return;
     event.preventDefault();
     if (button.disabled) return;
     for (const field of fields) {
@@ -34,7 +39,7 @@
     const endpoint = new URL(form.action);
     endpoint.pathname = '/ajax' + endpoint.pathname;
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
+    const timeout = setTimeout(() => controller.abort(), 60000);
     button.disabled = true;
     button.textContent = 'Sending…';
     fields.forEach(field => { field.readOnly = true; });
@@ -49,13 +54,19 @@
       });
       const result = await response.json();
       if (!response.ok || ![true, 'true'].includes(result.success)) {
-        report('Your message could not be confirmed. Please try again later or contact me on LinkedIn.', true);
+        if (/needs? activation|activate (this|your) form/i.test(result.message || '')) {
+          report('This form is awaiting inbox confirmation. Please contact me on LinkedIn for now.', true);
+        } else {
+          report('FormSubmit could not accept this message. You can retry on its website or reach me on LinkedIn.', true);
+          retry.hidden = false;
+        }
         return;
       }
       form.reset();
       report('Thanks for getting in touch. Your message was submitted.');
     } catch {
-      report('Couldn’t confirm your submission. Your message is still here. Please try again later or use LinkedIn.', true);
+      report('Couldn’t confirm receipt. Your draft is still here. Retrying may send a duplicate.', true);
+      retry.hidden = false;
     } finally {
       clearTimeout(timeout);
       button.disabled = false;
